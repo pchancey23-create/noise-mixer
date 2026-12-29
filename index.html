@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Noise Mixer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Focus Noise Mixer</h1>
+      <p class="subtitle">100% Offline • Pure Web Audio Synthesis</p>
+    </header>
+
+    <section class="card center">
+      <button id="playBtn" class="play-btn" type="button">▶ Start Audio</button>
+      <div id="timerDisplay" class="timer-display">Sleep Timer: Off</div>
+    </section>
+
+    <section class="card">
+      <h2>Sound Channels</h2>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Brown Noise (Deep Rumble)</span>
+          <span id="brownVal">60%</span>
+        </div>
+        <input type="range" id="brownSlider" min="0" max="1" step="0.01" value="0.60" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Pink Noise (Soft Rain / Wind)</span>
+          <span id="pinkVal">20%</span>
+        </div>
+        <input type="range" id="pinkSlider" min="0" max="1" step="0.01" value="0.20" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>White Noise (Crisp Static)</span>
+          <span id="whiteVal">0%</span>
+        </div>
+        <input type="range" id="whiteSlider" min="0" max="1" step="0.01" value="0.00" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Binaural Focus Hum (6Hz Beat)</span>
+          <span id="binauralVal">15%</span>
+        </div>
+        <input type="range" id="binauralSlider" min="0" max="1" step="0.01" value="0.15" />
+      </div>
+
+      <hr class="divider" />
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Warmth Filter (Low-Pass)</span>
+          <span id="filterVal">2400 Hz</span>
+        </div>
+        <input type="range" id="filterSlider" min="250" max="12000" step="50" value="2400" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sleep Timer</h2>
+      <div class="btn-row">
+        <button class="chip-btn" data-minutes="0" type="button">Off</button>
+        <button class="chip-btn" data-minutes="15" type="button">15m</button>
+        <button class="chip-btn" data-minutes="30" type="button">30m</button>
+        <button class="chip-btn" data-minutes="60" type="button">60m</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Saved Mix Presets</h2>
+      <div class="preset-row">
+        <input type="text" id="presetName" placeholder="Preset name (e.g. Deep Sleep)" />
+        <button id="savePresetBtn" class="primary-btn" type="button">Save</button>
+      </div>
+      <div id="presetList" class="preset-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
